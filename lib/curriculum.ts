@@ -1082,6 +1082,96 @@ export function getTotalHours(): string {
   return `${Math.round(totalMinutes / 60)}h`;
 }
 
+// ── Section #11: Market Intelligence ─────────────────────────────────────────
+const marketSection: Section = {
+  slug: "market-intelligence",
+  number: "11",
+  emoji: "📊",
+  title: "Market Intelligence",
+  description: "Tool adoption analytics by continent, platform comparisons, industry surveys, and the global state of data engineering in 2026.",
+  tags: ["Survey Data", "Tool Adoption", "Regional Analytics", "Platform Comparison"],
+  accent: "#a855f7",
+  color: "from-purple-500/20 to-purple-600/10",
+  textColor: "text-purple-400",
+  borderColor: "border-purple-500/30",
+  modules: [
+    {
+      slug: "global-landscape",
+      title: "The 2026 Global DE Landscape",
+      lessons: [
+        {
+          slug: "state-of-de-survey",
+          title: "State of Data Engineering: Key Findings",
+          duration: "45 min",
+          description: "Deep-dive into the 2026 survey of 1,101 data professionals across 6 continents — roles, architectures, AI adoption, and bottlenecks.",
+          content: [
+            "The 2026 State of Data Engineering survey collected 1,101 complete responses over two weeks from December 2025 to January 2026, spanning six continents. 38.4% were Data Engineers, 20.5% Managers/Directors/VPs, 13.9% Analytics Engineers, and 11.9% Data Architects.",
+            "Geographic distribution is heavily concentrated in two regions: North America (US/Canada) at 39.6% and Europe (EU/UK) at 39.2%, accounting for nearly 79% of all respondents. Asia-Pacific contributes 8.5%, Latin America 4.7%, Australia/NZ 4.7%, and Middle East/Africa just 2.5%.",
+            "The most striking finding is AI tool adoption: 82% of data professionals use AI tools daily or more. 54% use them multiple times per day. Only 3.7% find them unhelpful. Yet organizational adoption lags: 64% of organizations are still experimenting or using AI for tactical tasks only.",
+            "Primary AI use cases are writing SQL/Python code (82%), documentation and data discovery (56%), and pipeline debugging (29%). Only 13% use AI for data modeling — the area where human judgment remains most critical.",
+            "The global data engineering market is projected to reach $105.4 billion in 2026. 90% of AI and ML projects depend directly on data engineering pipelines. 82% of organizations now use real-time streaming in their pipeline architectures.",
+          ],
+          tools: ["Survey Methodology", "Industry Reports", "Market Research"],
+          concepts: ["Survey Data", "Market Size", "AI Adoption", "Role Distribution"],
+        },
+        {
+          slug: "tool-adoption-by-region",
+          title: "Tool Adoption Analytics by Continent",
+          duration: "60 min",
+          description: "Continent-level breakdown of tool, platform, and architecture adoption — where Snowflake leads, where BigQuery dominates, and where open-source wins.",
+          content: [
+            "North America shows the highest cloud warehouse preference (50%) driven by strong Snowflake adoption (58%) and deep AWS ecosystem integration (Redshift 31%). dbt penetration is highest here at 67% of analytics-focused teams.",
+            "Europe shows a different pattern: lower Snowflake dominance (42%), higher lakehouse adoption (33% vs 28% in NA), and stronger Kafka/Spark usage reflecting the continent's event-driven systems culture. Azure Synapse adoption (28%) is double North America's level due to Microsoft's enterprise foothold.",
+            "Asia-Pacific is the most open-source-oriented region: Apache Spark adoption reaches 52% (highest globally), Kafka at 44%, and BigQuery at 48% (reflecting Google Cloud's strong regional position). Snowflake penetration is only 28%.",
+            "Latin America shows the highest lakehouse adoption rate globally at 40%. BigQuery dominates (54%) due to Google Cloud's strong regional go-to-market. The region leads in Python adoption (91%) and shows the fastest-growing dbt community in the world.",
+            "Middle East & Africa is the most nascent market: Azure dominates (35% Synapse usage reflecting Microsoft's government and enterprise contracts), overall cloud adoption is growing but on-premises data warehouses still account for 28% of architectures — the highest of any region.",
+          ],
+          tools: ["Snowflake", "BigQuery", "Databricks", "dbt", "Kafka", "Spark"],
+          concepts: ["Regional Adoption", "Cloud Provider Dominance", "Open Source", "Market Maturity"],
+        },
+      ],
+    },
+    {
+      slug: "platform-comparisons",
+      title: "Platform & Tool Comparisons",
+      lessons: [
+        {
+          slug: "warehouse-platform-comparison",
+          title: "Snowflake vs BigQuery vs Databricks: By the Numbers",
+          duration: "60 min",
+          description: "Market share, regional strengths, pricing models, and when to choose which platform based on real adoption data.",
+          content: [
+            "Snowflake holds 48% adoption globally among surveyed data engineers but is heavily concentrated in North America (58%) and Europe (42%). Its 20,993+ global customers are 65% US-based. EMEA grew 72% year-over-year, signaling strong international expansion.",
+            "BigQuery's strength lies outside North America: 48% adoption in APAC, 54% in Latin America, 39% globally. Its serverless model and tight integration with Google's AI/ML services makes it the default choice for organizations already in GCP.",
+            "Databricks sits at 35% global adoption and is strongest in larger enterprises. Companies with 10,000+ employees show 38% Databricks usage vs 22% in startups — reflecting its complexity and licensing cost. It leads in ML-intensive organizations where the Data + AI story resonates.",
+            "Amazon Redshift, once dominant, shows declining adoption at 22% overall — concentrated in North America (31%) with weak international presence. The shift to Redshift Serverless + RA3 nodes has retained existing customers but lost the acquisition battle to Snowflake and Databricks.",
+            "The platform convergence story of 2026: Snowflake has added Iceberg support and ML capabilities; Databricks has accelerated SQL performance and added Lakeflow for ELT; BigQuery added hybrid table support. All three now cover the full data + AI lifecycle — vendor lock-in risk is growing.",
+          ],
+          tools: ["Snowflake", "BigQuery", "Databricks", "Redshift", "Azure Synapse"],
+          concepts: ["Market Share", "Platform Convergence", "Regional Dominance", "Pricing Models"],
+        },
+        {
+          slug: "orchestration-tools-comparison",
+          title: "Orchestration Landscape: Airflow vs Dagster vs Prefect",
+          duration: "45 min",
+          description: "Orchestration tool market share, adoption patterns by company size, and where the market is heading.",
+          content: [
+            "Apache Airflow (self-managed at 22.9% + cloud-managed at 24.4%) remains the dominant orchestration platform with ~47% combined share. Its DAG-based model and vast operator ecosystem make it the safe enterprise choice despite operational complexity.",
+            "Dagster's growth story is compelling from the bottom up: 11% adoption in companies under 50 employees vs only 3% in 10,000+ enterprises. This mirrors the pattern of dbt and Airbyte — tools born in startups that eventually force enterprise adoption.",
+            "Prefect sits at 1.3% globally — surprisingly low given its Python-native API. It may be undercounted as a component within platform engineering teams who self-report as 'other'.",
+            "20.5% of teams report no orchestration or ad-hoc scheduling — a major finding. This segment represents either very small teams using cron jobs or organizations where Databricks Workflows, dbt Cloud runs, or GitHub Actions serve as the implicit orchestrator.",
+            "The convergence trend: Dagster and Prefect are converging on asset-centric paradigms (software-defined assets, flows) while Airflow 3.0 introduced its own asset-aware scheduling. By 2027, the distinction between orchestration and transformation scheduling will likely disappear.",
+          ],
+          tools: ["Airflow", "Dagster", "Prefect", "Databricks Workflows", "dbt Cloud"],
+          concepts: ["Market Share", "Company Size Correlation", "Asset-Centric", "Convergence"],
+        },
+      ],
+    },
+  ],
+};
+
+curriculum.push(marketSection);
+
 export function getSectionBySlug(slug: string): Section | undefined {
   return curriculum.find(s => s.slug === slug);
 }

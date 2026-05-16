@@ -24,6 +24,9 @@ export default function HomePage() {
             <Link href="/section/foundations" className="text-xs transition-colors hover:text-white" style={{ color: "#71717a" }}>
               Curriculum
             </Link>
+            <Link href="/analytics" className="text-xs transition-colors hover:text-white" style={{ color: "#71717a" }}>
+              Analytics
+            </Link>
             <Link
               href="/section/foundations"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-4 py-2 transition-all hover:opacity-90 active:scale-95"
