@@ -13,26 +13,27 @@ export default function HomePage() {
         className="sticky top-0 z-50 backdrop-blur-xl"
         style={{ borderBottom: "1px solid #1c1c1f", background: "rgba(9,9,11,0.9)" }}
       >
-        <div className="max-w-screen-xl mx-auto px-8 flex items-center justify-between h-14">
-          <div className="flex items-center gap-2.5">
-            <span className="text-base">🛠️</span>
-            <span className="text-sm font-semibold text-white">Data Engineering</span>
-            <span className="text-sm" style={{ color: "#27272a" }}>·</span>
-            <span className="text-sm" style={{ color: "#52525b" }}>MBA Platform</span>
+        <div className="max-w-screen-xl mx-auto px-4 sm:px-8 flex items-center justify-between h-14">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="text-base flex-shrink-0">🛠️</span>
+            <span className="text-sm font-semibold text-white flex-shrink-0">Data Engineering</span>
+            <span className="hidden sm:inline text-sm flex-shrink-0" style={{ color: "#27272a" }}>·</span>
+            <span className="hidden sm:inline text-sm truncate" style={{ color: "#52525b" }}>MBA Platform</span>
           </div>
-          <nav className="flex items-center gap-6">
-            <Link href="/section/foundations" className="text-xs transition-colors hover:text-white" style={{ color: "#71717a" }}>
+          <nav className="flex items-center gap-3 sm:gap-6 flex-shrink-0">
+            <Link href="/section/foundations" className="hidden sm:inline text-xs transition-colors hover:text-white" style={{ color: "#71717a" }}>
               Curriculum
             </Link>
-            <Link href="/analytics" className="text-xs transition-colors hover:text-white" style={{ color: "#71717a" }}>
+            <Link href="/analytics" className="hidden sm:inline text-xs transition-colors hover:text-white" style={{ color: "#71717a" }}>
               Analytics
             </Link>
             <Link
               href="/section/foundations"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-4 py-2 transition-all hover:opacity-90 active:scale-95"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 sm:px-4 py-2 transition-all hover:opacity-90 active:scale-95"
               style={{ background: "#2563eb" }}
             >
-              Begin Learning
+              <span className="hidden sm:inline">Begin Learning</span>
+              <span className="sm:hidden">Start</span>
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
                 <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -42,7 +43,7 @@ export default function HomePage() {
       </header>
 
       {/* ═══ HERO ═══════════════════════════════════════════════════ */}
-      <section className="max-w-screen-xl mx-auto px-8 py-20">
+      <section className="max-w-screen-xl mx-auto px-4 sm:px-8 py-12 sm:py-20">
         <div className="grid lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px] gap-16 items-start">
 
           {/* Left — headline */}
@@ -85,7 +86,7 @@ export default function HomePage() {
                 { v: totalLessons, l: "Lessons" },
                 { v: totalHours, l: "Content" },
               ].map(({ v, l }) => (
-                <div key={l} className="px-6 py-4" style={{ background: "#0c0c0e" }}>
+                <div key={l} className="px-4 sm:px-6 py-4" style={{ background: "#0c0c0e" }}>
                   <div className="text-2xl font-bold text-white mb-0.5">{v}</div>
                   <div className="text-xs font-medium" style={{ color: "#52525b" }}>{l}</div>
                 </div>
@@ -163,7 +164,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══ CURRICULUM TABLE ════════════════════════════════════════ */}
-      <section className="max-w-screen-xl mx-auto px-8 pb-24">
+      <section className="max-w-screen-xl mx-auto px-4 sm:px-8 pb-24">
 
         {/* Section header */}
         <div className="flex items-center gap-4 mb-8">
@@ -175,9 +176,10 @@ export default function HomePage() {
         </div>
 
         {/* Table */}
+        <div className="overflow-x-auto rounded-2xl" style={{ border: "1px solid #1c1c1f" }}>
         <div
-          className="rounded-2xl overflow-hidden"
-          style={{ border: "1px solid #1c1c1f" }}
+          className="overflow-hidden"
+          style={{ minWidth: 560 }}
         >
           {/* Table head */}
           <div
@@ -277,11 +279,12 @@ export default function HomePage() {
             );
           })}
         </div>
+        </div>
       </section>
 
       {/* ═══ FOOTER ══════════════════════════════════════════════════ */}
       <footer
-        className="max-w-screen-xl mx-auto px-8 py-6 flex flex-wrap items-center justify-between gap-4"
+        className="max-w-screen-xl mx-auto px-4 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4"
         style={{ borderTop: "1px solid #1c1c1f" }}
       >
         <span className="text-xs" style={{ color: "#27272a" }}>

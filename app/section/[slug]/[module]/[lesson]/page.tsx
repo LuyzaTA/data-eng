@@ -60,7 +60,7 @@ export default async function LessonPage({
     <>
       {/* ── MOBILE breadcrumb ────────────────────────────── */}
       <div
-        className="lg:hidden flex items-center gap-2 px-5 h-12 text-xs sticky top-0 z-30 backdrop-blur-md overflow-x-auto whitespace-nowrap"
+        className="lg:hidden flex items-center gap-2 px-5 h-12 text-xs sticky top-14 z-30 backdrop-blur-md overflow-x-auto whitespace-nowrap"
         style={{ borderBottom: "1px solid #1c1c1f", background: "rgba(9,9,11,0.9)" }}
       >
         <Link href="/" style={{ color: "#52525b" }}>Home</Link>

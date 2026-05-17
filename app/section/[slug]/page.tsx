@@ -33,7 +33,7 @@ export default async function SectionPage({ params }: { params: Promise<{ slug: 
     <>
       {/* ── MOBILE top nav ────────────────────────────────── */}
       <div
-        className="lg:hidden flex items-center gap-2 px-5 h-12 text-xs sticky top-0 z-30 backdrop-blur-md"
+        className="lg:hidden flex items-center gap-2 px-5 h-12 text-xs sticky top-14 z-30 backdrop-blur-md"
         style={{ borderBottom: "1px solid #1c1c1f", background: "rgba(9,9,11,0.9)" }}
       >
         <Link href="/" style={{ color: "#52525b" }}>🛠️ DE</Link>

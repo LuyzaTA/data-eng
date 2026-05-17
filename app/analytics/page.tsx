@@ -170,16 +170,16 @@ export default function AnalyticsPage() {
         className="sticky top-0 z-50 backdrop-blur-xl"
         style={{ borderBottom: "1px solid #1c1c1f", background: "rgba(9,9,11,0.9)" }}
       >
-        <div className="max-w-screen-xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="text-base">🛠️</span>
-            <span className="text-sm font-semibold text-white">Data Engineering</span>
-            <span className="text-sm" style={{ color: "#27272a" }}>·</span>
-            <span className="text-sm" style={{ color: "#52525b" }}>Market Intelligence</span>
+        <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 min-w-0">
+            <span className="text-base flex-shrink-0">🛠️</span>
+            <span className="text-sm font-semibold text-white flex-shrink-0">Data Engineering</span>
+            <span className="hidden sm:inline text-sm flex-shrink-0" style={{ color: "#27272a" }}>·</span>
+            <span className="hidden sm:inline text-sm truncate" style={{ color: "#52525b" }}>Market Intelligence</span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 flex-shrink-0">
             <Link href="/section/market-intelligence"
-              className="text-xs transition-colors hover:text-white" style={{ color: "#52525b" }}>
+              className="hidden sm:inline text-xs transition-colors hover:text-white" style={{ color: "#52525b" }}>
               Curriculum →
             </Link>
             <Link href="/"
@@ -191,7 +191,7 @@ export default function AnalyticsPage() {
         </div>
       </header>
 
-      <div className="max-w-screen-xl mx-auto px-6 py-12 pb-24 space-y-16">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 py-12 pb-24 space-y-16">
 
         {/* ── HERO ────────────────────────────────────────────────────── */}
         <section>
@@ -255,7 +255,7 @@ export default function AnalyticsPage() {
                 style={{ borderBottom: i < GLOBAL_TOOLS.length - 1 ? "1px solid #131315" : "none" }}
               >
                 {/* Name + category */}
-                <div className="w-44 flex-shrink-0">
+                <div className="w-24 sm:w-44 flex-shrink-0">
                   <div className="text-sm font-semibold text-white leading-tight">{tool.name}</div>
                   <div className="text-[10px]" style={{ color: "#3f3f46" }}>{tool.category}</div>
                 </div>
@@ -333,7 +333,8 @@ export default function AnalyticsPage() {
             <span style={{ color: "#fde047" }}>■ 20–39%</span>{" "}
             <span style={{ color: "#52525b" }}>■ &lt;20%</span>
           </p>
-          <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid #1c1c1f" }}>
+          <div className="overflow-x-auto rounded-2xl" style={{ border: "1px solid #1c1c1f" }}>
+          <div style={{ minWidth: 580 }}>
             {/* Header row */}
             <div
               className="grid text-[10px] font-semibold uppercase tracking-widest"
@@ -389,6 +390,7 @@ export default function AnalyticsPage() {
               );
             })}
           </div>
+          </div>
         </section>
 
         {/* ── ARCHITECTURE BY REGION ───────────────────────────────────── */}
@@ -422,7 +424,7 @@ export default function AnalyticsPage() {
                 className="flex items-center gap-4 px-5 py-4"
                 style={{ borderBottom: i < ARCH_BY_REGION.length - 1 ? "1px solid #131315" : "none" }}
               >
-                <div className="w-44 flex-shrink-0 text-sm font-semibold text-white">{row.region}</div>
+                <div className="w-24 sm:w-44 flex-shrink-0 text-xs sm:text-sm font-semibold text-white">{row.region}</div>
                 <div className="flex-1 flex rounded-lg overflow-hidden" style={{ height: 22 }}>
                   {[
                     { pct: row.warehouse, color: "#3b82f6" },
@@ -439,7 +441,7 @@ export default function AnalyticsPage() {
                     </div>
                   ))}
                 </div>
-                <div className="text-xs flex-shrink-0" style={{ color: "#3f3f46", minWidth: 80, textAlign: "right" }}>
+                <div className="hidden sm:block text-xs flex-shrink-0" style={{ color: "#3f3f46", minWidth: 80, textAlign: "right" }}>
                   {row.warehouse}% warehouse
                 </div>
               </div>
@@ -462,7 +464,7 @@ export default function AnalyticsPage() {
                   className="flex items-center gap-4 px-5 py-3.5"
                   style={{ borderBottom: i < ORCHESTRATION.length - 1 ? "1px solid #131315" : "none" }}
                 >
-                  <div className="w-48 flex-shrink-0">
+                  <div className="w-28 sm:w-48 flex-shrink-0">
                     {tool.name.split("\n").map((line, li) => (
                       <div key={li} className={`${li === 0 ? "text-sm font-semibold text-white" : "text-[10px]"}`}
                         style={li === 1 ? { color: "#3f3f46" } : {}}>
@@ -523,7 +525,8 @@ export default function AnalyticsPage() {
         {/* ── PLATFORM COMPARISON TABLE ────────────────────────────────── */}
         <section>
           <SectionLabel>Warehouse Platform Comparison</SectionLabel>
-          <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid #1c1c1f" }}>
+          <div className="overflow-x-auto rounded-2xl" style={{ border: "1px solid #1c1c1f" }}>
+          <div style={{ minWidth: 640 }}>
             <div
               className="grid text-[10px] font-semibold uppercase tracking-widest px-5 py-3"
               style={{
@@ -581,6 +584,7 @@ export default function AnalyticsPage() {
                 <div style={{ color: "#a1a1aa" }}>{row.trend}</div>
               </div>
             ))}
+          </div>
           </div>
         </section>
 

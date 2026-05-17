@@ -8,7 +8,7 @@ export default function SectionLayout({ children }: { children: React.ReactNode 
         <Sidebar />
       </div>
       {/* Main content pushed right of sidebar */}
-      <main className="lg:pl-64 min-h-screen">{children}</main>
+      <main className="lg:pl-64 min-h-screen pt-14 lg:pt-0">{children}</main>
     </div>
   );
 }
